@@ -83,15 +83,15 @@ jobs:
           fi
       - uses: ./actions/install
         with:
-          version: 22.23.4
+          version: 22.23.5
           install_path: ~/node-22
       - name: Verify Node.js 22 installed
-        run: '[[ "$(~/node-22/bin/js-security-node --version)" == v22.23.4 ]]'
+        run: '[[ "$(~/node-22/bin/js-security-node --version)" == v22.23.5 ]]'
       - id: unlisted
         uses: ./actions/install
         continue-on-error: true
         with:
-          version: 26.13.0
+          version: 26.11.1
           install_path: ~/unlisted
       - name: Verify an unlisted version fails closed
         env:
