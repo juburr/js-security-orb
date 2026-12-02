@@ -45,9 +45,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of Node.js to install, such as 26.12.1 (22, 24 and 26 are
+      Version of Node.js to install, such as 26.13.1 (22, 24 and 26 are
       listed). A leading "v" is ignored.
-    default: "26.12.1"
+    default: "26.13.1"
 
 runs:
   using: composite

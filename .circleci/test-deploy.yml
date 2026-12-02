@@ -67,17 +67,17 @@ jobs:
               exit 1
             fi
       - js-security-orb/install:
-          version: 22.23.4
+          version: 22.23.5
           install_path: ~/node-22
       - run:
           name: Verify Node.js 22 Installs
           command: |
-            [[ "$(~/node-22/bin/js-security-node --version)" == v22.23.4 ]]
+            [[ "$(~/node-22/bin/js-security-node --version)" == v22.23.5 ]]
             # Each install puts its bin first on the PATH of later steps, so the
             # latest install's launcher is the one the checks run.
             [[ "$(command -v js-security-node)" == "${HOME}/node-22/bin/js-security-node" ]]
-            [[ "$(js-security-node --version)" == v22.23.4 ]]
-  # An unlisted release (26.13.0) fails closed before anything is downloaded, and known_versions
+            [[ "$(js-security-node --version)" == v22.23.5 ]]
+  # An unlisted release (26.11.1) fails closed before anything is downloaded, and known_versions
   # installs it with a warning. Then a local HTTPS mirror in nodejs.org/dist's layout serves the
   # real release, which installs, and one with a changed byte, which doesn't.
   checksum-test:
@@ -89,29 +89,29 @@ jobs:
           name: An Unlisted Release Is Refused Before Downloading
           command: |
             cd "$(mktemp -d)"
-            if HOME="$(pwd)" PARAM_INSTALL_PATH="$(pwd)/node" PARAM_VERIFY_CHECKSUMS=strict PARAM_VERSION=26.13.0 \
+            if HOME="$(pwd)" PARAM_INSTALL_PATH="$(pwd)/node" PARAM_VERIFY_CHECKSUMS=strict PARAM_VERSION=26.11.1 \
                 PARAM_CACHING=true PARAM_DOWNLOAD_BASE_URL="" bash ~/project/src/scripts/install.sh > install.log 2>&1; then
               cat install.log
-              echo "FAIL: the unlisted 26.13.0 installed with verify_checksums: strict."
+              echo "FAIL: the unlisted 26.11.1 installed with verify_checksums: strict."
               exit 1
             fi
             cat install.log
-            grep -q "This orb has no checksum for Node.js 26.13.0" install.log
+            grep -q "This orb has no checksum for Node.js 26.11.1" install.log
             if [[ -n "$(ls -A | grep -vx install.log)" ]]; then
-              echo "FAIL: install downloaded or installed something before refusing 26.13.0."
+              echo "FAIL: install downloaded or installed something before refusing 26.11.1."
               ls -laR
               exit 1
             fi
       - js-security-orb/install:
-          version: 26.13.0
+          version: 26.11.1
           verify_checksums: known_versions
-          install_path: ~/node-26.13.0
+          install_path: ~/node-26.11.1
           caching: false
       - run:
           name: Verify known_versions Installed It
           command: |
-            [[ "$(~/node-26.13.0/bin/js-security-node --version)" == v26.13.0 ]]
-            [[ "$(jq -r .verify_checksums ~/node-26.13.0/.js-security-orb)" == known_versions ]]
+            [[ "$(~/node-26.11.1/bin/js-security-node --version)" == v26.11.1 ]]
+            [[ "$(jq -r .verify_checksums ~/node-26.11.1/.js-security-orb)" == known_versions ]]
       - run:
           name: A Mirror Serves The Release, And A Changed Archive Is Rejected
           command: |

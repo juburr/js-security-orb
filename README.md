@@ -101,7 +101,7 @@ flowchart LR
 version: 2.1
 
 orbs:
-  js-security: juburr/js-security-orb@0.2.0
+  js-security: juburr/js-security-orb@0.2.1
 
 jobs:
   dependencies:
@@ -132,11 +132,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: juburr/js-security-orb/actions/install@v0.2.0
-      - uses: juburr/js-security-orb/actions/lock_verify@v0.2.0
-      - uses: juburr/js-security-orb/actions/signatures@v0.2.0
-      - uses: juburr/js-security-orb/actions/audit@v0.2.0
-      - uses: juburr/js-security-orb/actions/licenses@v0.2.0
+      - uses: juburr/js-security-orb/actions/install@v0.2.1
+      - uses: juburr/js-security-orb/actions/lock_verify@v0.2.1
+      - uses: juburr/js-security-orb/actions/signatures@v0.2.1
+      - uses: juburr/js-security-orb/actions/audit@v0.2.1
+      - uses: juburr/js-security-orb/actions/licenses@v0.2.1
 ```
 
 Each check uploads its reports as an artifact named `js-security-reports-<report_name>-<random>`.
@@ -243,7 +243,7 @@ Every parameter but `output_dir` and `report_name` expands environment variables
 
 | Parameter | Default | Description |
 |---|---|---|
-| `version` | `26.12.1` | The Node.js release to install (22, 24 and 26 are listed). |
+| `version` | `26.13.1` | The Node.js release to install (22, 24 and 26 are listed). |
 | `verify_checksums` | `strict` | `strict` refuses a release the table doesn't list, before downloading; `known_versions` installs it unverified, with a warning; `false` verifies nothing. |
 | `install_path` | `$HOME/.js-security-orb` | The installation's root; its `bin`, which holds only the `js-security-node` launcher, goes on the `PATH` of later steps. The job's own `node`, `npm` and `npx` stay as they were. |
 | `caching` | `true` | Cache the verified release between jobs. |
@@ -305,11 +305,11 @@ Every command has a composite action of the same name, with the same inputs and 
 
 | Action | Command |
 |---|---|
-| `juburr/js-security-orb/actions/install@v0.2.0` | `install` |
-| `juburr/js-security-orb/actions/lock_verify@v0.2.0` | `lock_verify` |
-| `juburr/js-security-orb/actions/signatures@v0.2.0` | `signatures` |
-| `juburr/js-security-orb/actions/audit@v0.2.0` | `audit` |
-| `juburr/js-security-orb/actions/licenses@v0.2.0` | `licenses` |
+| `juburr/js-security-orb/actions/install@v0.2.1` | `install` |
+| `juburr/js-security-orb/actions/lock_verify@v0.2.1` | `lock_verify` |
+| `juburr/js-security-orb/actions/signatures@v0.2.1` | `signatures` |
+| `juburr/js-security-orb/actions/audit@v0.2.1` | `audit` |
+| `juburr/js-security-orb/actions/licenses@v0.2.1` | `licenses` |
 
 A few differences:
 
@@ -332,7 +332,7 @@ A few differences:
 ## 💻 Supported Platforms
 
 - **Executors.** Linux on amd64 or arm64 with bash 4 and curl 7.71 or newer: `cimg/node` and `cimg/base` (with `install`), CircleCI's machine images, and GitHub's Ubuntu runners.
-- **Node.js.** The checks need Node.js 22 or newer. `install` lists the newest two releases of Node.js 22, 24 and 26; CI tests 26 on both architectures and 22's install.
+- **Node.js.** The checks need Node.js 22 or newer. `install` lists the releases of Node.js 22 from 22.23.3, 24 from 24.22.0 and 26 from 26.12.0; CI tests 26 on both architectures and 22's install.
 - **Lockfiles.** npm lockfile versions 1 to 3 and shrinkwrap, pnpm 5.4, 6.0 and 9.0 (pnpm 7 to 11), Yarn 1 and Yarn Berry (lockfile versions 4 to 10), and bun's text `bun.lock`.
 
 ## 🔑 Mirrors That Need a Login

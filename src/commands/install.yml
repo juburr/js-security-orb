@@ -47,9 +47,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "26.12.1"
+    default: "26.13.1"
     description: >
-      Version of Node.js to install, such as 26.12.1 (22, 24 and 26 are listed). A leading "v" is
+      Version of Node.js to install, such as 26.13.1 (22, 24 and 26 are listed). A leading "v" is
       ignored, and environment variables are expanded.
 steps:
   - when:
